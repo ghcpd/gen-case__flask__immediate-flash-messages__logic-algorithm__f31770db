@@ -353,9 +353,10 @@ def flash(message: str, category: str = "message") -> None:
     flashes.append((category, message))
     session["_flashes"] = flashes
 
-    # Also buffer in the app context for immediate availability within the
-    # current request (e.g. when rendering a template without a redirect).
-    app_ctx._flashes.append((category, message))
+    # If messages have already been loaded in this request, also buffer the new
+    # message there so a later call still sees it without another round-trip.
+    if app_ctx._flashes is not None:
+        app_ctx._flashes.append((category, message))
 
     app = current_app._get_current_object()
     message_flashed.send(
