@@ -319,7 +319,7 @@ class AppContext:
 
         self._request: Request | None = request
         self._session: SessionMixin | None = session
-        self._flashes: list[tuple[str, str]] = []
+        self._flashes: list[tuple[str, str]] | None = None
         self._after_request_functions: list[ft.AfterRequestCallable[t.Any]] = []
 
         try:

@@ -1,0 +1,50 @@
+You are an expert software engineer working in a repository to fix a reported issue.
+
+Your task is to read the issue description, inspect the relevant source code, and implement the smallest correct patch.
+
+## Repository
+- Repo: pallets/flask
+- Local repo: /tmp/bugbash_gen-case__flask__immediate-flash-messages__logic-algorithm__f31770db_claude-opus-4.6_y018okn6/repo  (read & edit files here)
+- Docker container: bugbash-88061ac7  (test here, repo mounted at /repo)
+
+## Problem Statement
+### Flash messages silently disappear after upgrading
+
+I just upgraded to the latest version of Flask and my application's flash messages have completely stopped showing up. I use the standard pattern described in the Flask documentation — I set a flash message in one view (e.g. after form validation fails or after an action completes) and then redirect the user. The template on the next page is supposed to pick up and display those messages, but now they're always empty.
+
+My app is a fairly standard web app with login, registration, and some CRUD views. The flash messages used to work perfectly — things like "Your changes have been saved" or validation errors would show up at the top of the page after a redirect. Now the page just renders with no messages at all, like they were never set.
+
+I haven't changed anything in my own code. I literally just bumped the Flask version in my requirements and re-deployed. My templates still iterate over the messages the same way they always have.
+
+Interestingly, I noticed that if I render the template directly (without doing a redirect), the messages DO seem to show up. It's only when I redirect to another page that the messages vanish. So the redirect-then-display pattern that the docs recommend is broken.
+
+I'm running Python 3.10 on Ubuntu. I wonder if maybe something changed with how cookies or the session backend works? Or maybe there's some new dependency version that's incompatible? I tried clearing my browser cookies and using incognito mode but it didn't help.
+
+This is a pretty critical issue for us since we rely heavily on flash messages for user feedback throughout our application. All our form validation errors, success confirmations, and warning notices are gone.
+
+## Setup (if needed)
+```bash
+docker exec bugbash-88061ac7 bash -c "cd /repo && pip install -e ."
+```
+
+## Testing
+Files are bind-mounted — edits in /tmp/bugbash_gen-case__flask__immediate-flash-messages__logic-algorithm__f31770db_claude-opus-4.6_y018okn6/repo are immediately visible
+in the container. No sync step is needed.
+```bash
+docker exec bugbash-88061ac7 bash -c "cd /repo && python3 -m pytest tests/test_basic.py::test_extended_flashing -xvs"
+```
+
+## Workflow
+1. **Explore**: Read and explore the source code at /tmp/bugbash_gen-case__flask__immediate-flash-messages__logic-algorithm__f31770db_claude-opus-4.6_y018okn6/repo.
+   Do NOT read test files (anything under `tests/`, `test/`, or files starting with `test_`). Locate the bug from the issue description and source code logic, not from test expectations.
+2. **Root Cause**: Analyze the problem statement to identify the root cause.
+3. **Fix the Bug**: Edit the necessary files in /tmp/bugbash_gen-case__flask__immediate-flash-messages__logic-algorithm__f31770db_claude-opus-4.6_y018okn6/repo.
+4. **Validate**: Run tests to confirm your fix works and nothing else breaks:
+   docker exec bugbash-88061ac7 bash -c "cd /repo && python3 -m pytest tests/test_basic.py::test_extended_flashing -xvs"
+5. **Iterate** until all tests pass.
+6. **Final Patch**: Run `cd /tmp/bugbash_gen-case__flask__immediate-flash-messages__logic-algorithm__f31770db_claude-opus-4.6_y018okn6/repo && git diff` to output the final patch.
+
+IMPORTANT:
+- Only modify files necessary to fix the bug.
+- Do NOT refactor or change unrelated code.
+- Ensure ALL existing tests still pass.
