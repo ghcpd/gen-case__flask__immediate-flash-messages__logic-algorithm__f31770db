@@ -355,6 +355,8 @@ def flash(message: str, category: str = "message") -> None:
 
     # Also buffer in the app context for immediate availability within the
     # current request (e.g. when rendering a template without a redirect).
+    if app_ctx._flashes is None:
+        app_ctx._flashes = []
     app_ctx._flashes.append((category, message))
 
     app = current_app._get_current_object()
